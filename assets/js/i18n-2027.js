@@ -31,7 +31,7 @@
         var st = document.createElement("style");
         st.textContent = "html.i18n-pending body{visibility:hidden}";
         document.head.appendChild(st);
-        document.write('<script src="' + base + 'i18n/' + lang + '.js?v=20261217004736"><\/script>');
+        document.write('<script src="' + base + 'i18n/' + lang + '.js?v=20261217010139"><\/script>');
         setTimeout(function () { root.classList.remove("i18n-pending"); }, 2500); // safety net
     }
 
@@ -348,9 +348,13 @@
                 close();
                 if (to === lang) return;
                 try { localStorage.setItem(KEY, to); } catch (e) { /* ignore */ }
+                // put the language in the URL so the page really reloads, even when
+                // the address only differs by a #hash (article TOC links)
                 var u = new URL(location.href);
-                u.searchParams.delete("lang");
-                location.href = u.toString();
+                u.hash = "";
+                u.searchParams.set("lang", to);
+                if (u.toString() === location.href) location.reload();
+                else location.href = u.toString();
             });
         });
         document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) close(); });

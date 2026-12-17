@@ -4824,7 +4824,7 @@ window.I18N_DICT = {
 "관객(만 명)": "Admissions (10,000)",
 "한국 관객": "Korean Admissions",
 "외국 관객": "Foreign Admissions",
-"매출(억 원)": "Revenue (KRW 100 million)",
+"매출(억 원)": "Revenue (KRW 100M)",
 "한국 매출": "Korean Revenue",
 "외국 매출": "Foreign Revenue",
 "한국 점유율": "Korean Share",
