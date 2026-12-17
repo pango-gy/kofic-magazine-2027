@@ -4633,3 +4633,17 @@ main [id] { scroll-margin-top: 0; }
     .i18n-menu { position: fixed; inset-block-start: 60px; inset-inline: 12px; min-inline-size: 0; }
     .i18n-menu button { padding: 14px 12px; font-size: 16px; }
 }
+/* Room for the language menu: keep the section nav on one line on PC */
+@media (min-width: 1101px) and (max-width: 1560px) {
+    .mk-header:not(.mk-header--masthead) .mk-nav-track { flex-wrap: nowrap; gap: 0; }
+    .mk-header:not(.mk-header--masthead) .mk-nav-link { padding-inline: 10px; font-size: 14px; }
+    .mk-header:not(.mk-header--masthead) .mk-actions { gap: 8px; }
+}
+@media (min-width: 1101px) and (max-width: 1280px) {
+    .mk-header:not(.mk-header--masthead) .mk-nav-link { padding-inline: 7px; font-size: 13px; }
+    .i18n-btn .i18n-caret { display: none; }
+    .i18n-btn { padding: 0 10px; }
+}
+html[data-lang="en"] .bo-weeks button.is-holiday::after { content: 'Holiday'; }
+html[data-lang="ja"] .bo-weeks button.is-holiday::after { content: '連休'; }
+html[data-lang="zh"] .bo-weeks button.is-holiday::after { content: '假期'; }
