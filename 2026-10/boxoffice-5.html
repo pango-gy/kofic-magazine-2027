@@ -25,8 +25,8 @@
 
     <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
     <link rel="preload" as="image" href="../assets/images/2026-10/boxoffice-5/boxoffice1005_00.webp" type="image/webp" fetchpriority="high">
-    <link href="../assets/css/magazine-2027.css?v=20261127154652" rel="stylesheet">
-    <link href="../assets/css/layout-2027.css?v=20261127154652" rel="stylesheet">
+    <link href="../assets/css/magazine-2027.css?v=20261217002920" rel="stylesheet">
+    <link href="../assets/css/layout-2027.css?v=20261217002920" rel="stylesheet">
     <style>
 .common-table-2 table { border-collapse: separate; border-spacing: 0; width: 100%; }
         .common-table-2 table th, .common-table-2 table td { white-space: normal; padding: 0.8vw 0.5vw; }
@@ -55,10 +55,80 @@
             .view-checked .common-list-3 .text { font-size: 14px; line-height: 20px; }
             .view-checked .common-table-2 table th, .view-checked .common-table-2 table td { font-size: 16px; }
         }
+        /* ---- bo-viz: box office infographic ---- */
+        .bo-viz { --kr: #7048b0; --fr: #e07800; --bo-grid: rgba(36, 22, 61, 0.1); --bo-card: var(--bg-surface, #fff);
+            margin: 72px 0 8px; padding: 40px clamp(18px, 3vw, 40px) 28px; background: var(--bg-panel, #f4f1f8); border-block-start: 4px solid var(--ink, #17141f); }
+        html[data-theme="dark"] .bo-viz { --kr: #a283d9; --bo-grid: rgba(255, 255, 255, 0.1); }
+        .bo-viz-kicker { margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent-text, #b35a00); }
+        .bo-viz-title { margin: 0; font-size: clamp(26px, 2.6vw, 36px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.25; color: var(--ink); }
+        .bo-viz-deck { margin: 12px 0 0; max-inline-size: 720px; font-size: 16px; line-height: 1.7; color: var(--ink-muted); }
+        .bo-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 28px 0 12px; }
+        .bo-kpi { padding: 20px 20px 18px; background: var(--bo-card); border-block-start: 3px solid var(--accent, #f08300); }
+        .bo-kpi-label { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink-muted); }
+        .bo-kpi-value { margin: 6px 0 4px; font-size: clamp(34px, 3.4vw, 48px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
+        .bo-kpi-value small { margin-inline-start: 4px; font-size: 16px; font-weight: 700; letter-spacing: 0; color: var(--ink-muted); }
+        .bo-kpi-delta { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink-muted); }
+        .bo-kpi-delta span { font-size: 10px; }
+        .bo-kpi-delta.is-down span { color: #c0392b; }
+        .bo-kpi-delta.is-up span { color: #2e8b57; }
+        .bo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .bo-card { margin: 0; padding: 22px 22px 16px; background: var(--bo-card); min-inline-size: 0; }
+        .bo-card-wide { grid-column: 1 / -1; }
+        .bo-card figcaption h3 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+        .bo-card figcaption p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink-muted); }
+        .bo-legend { display: flex; gap: 18px; margin: 14px 0 0; font-size: 13px; font-weight: 600; color: var(--ink-muted); }
+        .bo-legend span { display: inline-flex; align-items: center; gap: 6px; }
+        .bo-viz .sw { display: inline-block; inline-size: 12px; block-size: 12px; border-radius: 3px; vertical-align: -1px; }
+        .bo-viz .sw-kr { background: var(--kr); }
+        .bo-viz .sw-fr { background: var(--fr); }
+        .bo-chart { position: relative; margin-block-start: 8px; }
+        .bo-chart svg { display: block; inline-size: 100%; overflow: visible; }
+        .bo-chart text { font-family: inherit; fill: var(--ink-muted); font-size: 12px; }
+        .bo-chart .t-strong { fill: var(--ink); font-weight: 700; }
+        .bo-chart .grid line { stroke: var(--bo-grid); }
+        .bo-chart .base { stroke: var(--ink); stroke-opacity: 0.5; }
+        .bo-chart .hit { fill: transparent; cursor: pointer; }
+        .bo-chart .hit:hover + g rect, .bo-chart .is-hot rect { filter: brightness(1.08); }
+        .bo-chart .grow { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); transition: transform 900ms var(--ease, ease); }
+        .bo-chart .grow-x { transform-box: fill-box; transform-origin: left; transform: scaleX(0); transition: transform 900ms var(--ease, ease); }
+        .bo-chart .draw { transition: stroke-dashoffset 1400ms var(--ease, ease); }
+        .bo-viz.is-in .grow { transform: scaleY(1); }
+        .bo-viz.is-in .grow-x { transform: scaleX(1); }
+        .bo-tip { position: absolute; z-index: 5; pointer-events: none; min-inline-size: 150px; padding: 10px 12px; background: var(--ink, #17141f); color: var(--bg-surface, #fff); font-size: 13px; line-height: 1.55; border-radius: 4px; box-shadow: var(--shadow-md); opacity: 0; transform: translate(-50%, calc(-100% - 12px)); transition: opacity 120ms; white-space: nowrap; }
+        .bo-tip.is-on { opacity: 1; }
+        .bo-tip b { display: block; margin-block-end: 2px; font-size: 14px; }
+        .bo-tip i { display: inline-block; inline-size: 9px; block-size: 9px; margin-inline-end: 6px; border-radius: 2px; }
+        .bo-waffle-wrap { display: flex; align-items: center; gap: 24px; margin-block-start: 16px; }
+        .bo-waffle { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; inline-size: min(100%, 230px); flex: none; }
+        .bo-waffle span { aspect-ratio: 1; border-radius: 2px; background: var(--fr); opacity: 0; transform: scale(0.4); transition: opacity 300ms, transform 300ms var(--ease, ease); }
+        .bo-waffle span.kr { background: var(--kr); }
+        .bo-viz.is-in .bo-waffle span { opacity: 1; transform: none; }
+        .bo-waffle-legend p { margin: 0 0 10px; font-size: 15px; color: var(--ink-muted); }
+        .bo-waffle-legend b { margin: 0 4px 0 8px; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+        .bo-table { margin-block-start: 12px; background: var(--bo-card); }
+        .bo-table summary { padding: 14px 22px; font-size: 15px; font-weight: 700; color: var(--ink); cursor: pointer; }
+        .bo-table-wrap { overflow-x: auto; padding: 0 22px 18px; }
+        .bo-table table { inline-size: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+        .bo-table th, .bo-table td { padding: 9px 10px; border-block-end: 1px solid var(--rule); text-align: end; white-space: nowrap; color: var(--ink); }
+        .bo-table th:first-child, .bo-table td:first-child { text-align: start; }
+        .bo-table thead th { font-weight: 700; color: var(--ink-muted); }
+        .bo-viz-source { margin: 16px 0 0; font-size: 13px; line-height: 1.6; color: var(--ink-muted); }
+        @media (max-width: 900px) {
+            .bo-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .bo-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 480px) {
+            .bo-viz { margin-inline: -4px; padding-inline: 14px; }
+            .bo-kpi { padding: 16px 14px; }
+            .bo-waffle-wrap { flex-direction: column; align-items: flex-start; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .bo-chart .grow, .bo-chart .grow-x, .bo-waffle span, .bo-chart .draw { transition: none; }
+        }
     </style>
-    <script defer src="../assets/js/issue-data.js?v=20261127154652"></script>
-    <script defer src="../assets/js/magazine-2027.js?v=20261127154652"></script>
-    <script defer src="../assets/js/layout-2027.js?v=20261127154652"></script>
+    <script defer src="../assets/js/issue-data.js?v=20261217002920"></script>
+    <script defer src="../assets/js/magazine-2027.js?v=20261217002920"></script>
+    <script defer src="../assets/js/layout-2027.js?v=20261217002920"></script>
 </head>
 <body>
     <a class="skip-link" href="#main-content">본문 바로가기</a>
@@ -523,6 +593,101 @@
 				</table>
 			</div>
 		</div>
+		<!-- bo-viz:start · 박스오피스 인포그래픽 (데이터는 아래 script의 WEEKS·CUM) -->
+		<section class="bo-viz" aria-labelledby="bo-viz-title">
+			<header class="bo-viz-head">
+				<p class="bo-viz-kicker">DATA ROOM · 인포그래픽</p>
+				<h2 class="bo-viz-title" id="bo-viz-title">숫자로 보는 가을 극장가</h2>
+				<p class="bo-viz-deck">9월 2주차부터 10월 5주차까지, 위클리 박스오피스 8주치 데이터를 한눈에 정리했다. 막대와 점에 마우스를 올리면 주차별 수치를 볼 수 있다.</p>
+			</header>
+
+			<div class="bo-kpis" role="list">
+				<div class="bo-kpi" role="listitem">
+					<p class="bo-kpi-label">이번 주 관객</p>
+					<p class="bo-kpi-value"><span data-count="114">114</span><small>만 명</small></p>
+					<p class="bo-kpi-delta is-flat">전주와 같음</p>
+				</div>
+				<div class="bo-kpi" role="listitem">
+					<p class="bo-kpi-label">이번 주 매출</p>
+					<p class="bo-kpi-value"><span data-count="115">115</span><small>억 원</small></p>
+					<p class="bo-kpi-delta is-down"><span aria-hidden="true">▼</span> 1억 원 (−0.9%)</p>
+				</div>
+				<div class="bo-kpi" role="listitem">
+					<p class="bo-kpi-label">한국영화 점유율</p>
+					<p class="bo-kpi-value"><span data-count="29.8" data-decimals="1">29.8</span><small>%</small></p>
+					<p class="bo-kpi-delta is-down"><span aria-hidden="true">▼</span> 9.3%p, 8주 중 두 번째로 낮음</p>
+				</div>
+				<div class="bo-kpi" role="listitem">
+					<p class="bo-kpi-label">상영 신작·재개봉 편수</p>
+					<p class="bo-kpi-value"><span data-count="40">40</span><small>편</small></p>
+					<p class="bo-kpi-delta is-up"><span aria-hidden="true">▲</span> 19편, 8주 중 최다</p>
+				</div>
+			</div>
+
+			<div class="bo-grid">
+				<figure class="bo-card bo-card-wide">
+					<figcaption>
+						<h3>주간 극장 매출, 한국영화와 외국영화</h3>
+						<p>단위 억 원 · 추석 연휴가 낀 9월 4주차에 한국영화 매출이 288억 원까지 치솟았다가 빠르게 식었다.</p>
+					</figcaption>
+					<div class="bo-legend" aria-hidden="true">
+						<span><i class="sw sw-kr"></i>한국영화</span>
+						<span><i class="sw sw-fr"></i>외국영화</span>
+					</div>
+					<div class="bo-chart" id="boChartRevenue" role="img" aria-label="주간 극장 매출 누적 막대 그래프. 9월 4주차 412억 원으로 최고, 10월 5주차 115억 원."></div>
+				</figure>
+
+				<figure class="bo-card">
+					<figcaption>
+						<h3>한국영화 점유율 추이</h3>
+						<p>매출 기준 · 50% 선 위는 한국영화 우위</p>
+					</figcaption>
+					<div class="bo-chart" id="boChartShare" role="img" aria-label="한국영화 점유율 선 그래프. 9월 4주차 73.1%로 정점, 10월 5주차 29.8%."></div>
+				</figure>
+
+				<figure class="bo-card">
+					<figcaption>
+						<h3>이번 주 관객 100명 중</h3>
+						<p>10월 5주차 매출 점유율을 100칸으로 나눈 모습</p>
+					</figcaption>
+					<div class="bo-waffle-wrap">
+						<div class="bo-waffle" id="boWaffle" role="img" aria-label="100칸 중 한국영화 30칸, 외국영화 70칸"></div>
+						<div class="bo-waffle-legend">
+							<p><i class="sw sw-kr"></i><b>30</b>명 한국영화</p>
+							<p><i class="sw sw-fr"></i><b>70</b>명 외국영화</p>
+						</div>
+					</div>
+				</figure>
+
+				<figure class="bo-card">
+					<figcaption>
+						<h3>누적 관객 상위 화제작</h3>
+						<p>단위 만 명 · 각 작품이 마지막으로 소개된 주차 기준</p>
+					</figcaption>
+					<div class="bo-chart" id="boChartCum" role="img" aria-label="누적 관객 가로 막대. 오디세이 1227만, 암살자(들) 345만, 극장판 치이카와 258만, 타짜 벨제붑의 노래 206만."></div>
+				</figure>
+
+				<figure class="bo-card">
+					<figcaption>
+						<h3>관객 1명당 평균 매출</h3>
+						<p>단위 원 · 매출액 ÷ 관객 수, 할인 상영이 늘수록 낮아진다</p>
+					</figcaption>
+					<div class="bo-chart" id="boChartTicket" role="img" aria-label="관객 1명당 평균 매출 선 그래프. 9월 2주차 10,881원에서 10월 5주차 10,088원으로 하락."></div>
+				</figure>
+			</div>
+
+			<details class="bo-table">
+				<summary>8주 데이터 표로 보기</summary>
+				<div class="bo-table-wrap" tabindex="0" role="region" aria-label="주간 박스오피스 8주 데이터">
+					<table>
+						<thead><tr><th scope="col">주차</th><th scope="col">관객(만 명)</th><th scope="col">매출(억 원)</th><th scope="col">한국 매출</th><th scope="col">외국 매출</th><th scope="col">한국 점유율</th><th scope="col">상영 편수</th></tr></thead>
+						<tbody id="boTableBody"></tbody>
+					</table>
+				</div>
+			</details>
+			<p class="bo-viz-source">자료 · 영화관입장권 통합전산망(KOBIS), 웹진 〈한국영화〉 위클리 박스오피스 9월 2주차~10월 5주차 기사 수치 재구성. 9월 5주차는 기사 미발행으로 빠져 있다.</p>
+		</section>
+		<!-- bo-viz:end -->
 		<div class="common-link-list">
 			<a href="../list.html?section=BOX%20OFFICE" class="common-link-1">월간·상반기·연말 결산 보고서 <span>&gt;&gt;</span></a>
 			<a href="./boxoffice-4.html" class="common-link-1">10월4주차 위클리 박스오피스 <span>&gt;&gt;</span></a>
@@ -604,6 +769,238 @@
         </section>
     </main>
 
+    <script>
+    (function () {
+        var WEEKS = [
+            { w: '9월 2주', aud: 159, rev: 173, kr: 19,  fr: 153, share: 11.8, n: 27 },
+            { w: '9월 3주', aud: 152, rev: 167, kr: 53,  fr: 113, share: 34.4, n: 6 },
+            { w: '9월 4주', aud: 391, rev: 412, kr: 288, fr: 125, share: 73.1, n: 11, note: '추석 연휴' },
+            { w: '10월 1주', aud: 318, rev: 330, kr: 191, fr: 140, share: 60.5, n: 35 },
+            { w: '10월 2주', aud: 193, rev: 201, kr: 99,  fr: 102, share: 51.1, n: 17 },
+            { w: '10월 3주', aud: 142, rev: 146, kr: 53,  fr: 93,  share: 37.9, n: 13 },
+            { w: '10월 4주', aud: 114, rev: 116, kr: 44,  fr: 72,  share: 39.1, n: 21 },
+            { w: '10월 5주', aud: 114, rev: 115, kr: 33,  fr: 82,  share: 29.8, n: 40 }
+        ];
+        var CUM = [
+            { t: '오디세이', v: 1227, kr: false, at: '10월 3주차' },
+            { t: '암살자(들)', v: 345, kr: true, at: '10월 5주차' },
+            { t: '극장판 치이카와: 인어 섬의 비밀', short: '극장판 치이카와', v: 258, kr: false, at: '10월 5주차' },
+            { t: '타짜: 벨제붑의 노래', v: 206, kr: true, at: '10월 5주차' }
+        ];
+        var root = document.querySelector('.bo-viz');
+        if (!root) return;
+        var NS = 'http://www.w3.org/2000/svg';
+        var fmt = function (v) { return Math.round(v).toLocaleString('ko-KR'); };
+        function el(name, attrs, parent) {
+            var n = document.createElementNS(NS, name);
+            for (var k in attrs) {
+                var v = attrs[k];
+                if (typeof v === 'string' && v.indexOf('var(') === 0) n.style.setProperty(k, v);
+                else n.setAttribute(k, v);
+            }
+            if (parent) parent.appendChild(n);
+            return n;
+        }
+        function text(parent, x, y, s, attrs) {
+            var t = el('text', Object.assign({ x: x, y: y }, attrs || {}), parent);
+            t.textContent = s;
+            return t;
+        }
+        function niceMax(v, step) { return Math.ceil(v / step) * step; }
+        function svgFor(box, h) {
+            box.innerHTML = '';
+            var w = box.clientWidth || 600;
+            var svg = el('svg', { viewBox: '0 0 ' + w + ' ' + h, width: w, height: h, 'aria-hidden': 'true' }, box);
+            var tip = document.createElement('div');
+            tip.className = 'bo-tip';
+            box.appendChild(tip);
+            return { svg: svg, w: w, tip: tip };
+        }
+        function showTip(tip, x, y, html) { tip.innerHTML = html; tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.classList.add('is-on'); }
+        function hideTip(tip) { tip.classList.remove('is-on'); }
+        function sw(v) { return '<i style="background:var(--' + v + ')"></i>'; }
+        function roundTop(x, y, w, h, r) {
+            r = Math.min(r, w / 2, h);
+            return 'M' + x + ',' + (y + h) + 'V' + (y + r) + 'Q' + x + ',' + y + ' ' + (x + r) + ',' + y + 'H' + (x + w - r) + 'Q' + (x + w) + ',' + y + ' ' + (x + w) + ',' + (y + r) + 'V' + (y + h) + 'Z';
+        }
+        function grid(svg, P, W, H, max, step, unit) {
+            var g = el('g', { class: 'grid' }, svg);
+            for (var v = 0; v <= max; v += step) {
+                var y = P.t + H - (v / max) * H;
+                if (v) el('line', { x1: P.l, x2: P.l + W, y1: y, y2: y }, g);
+                text(svg, P.l - 8, y + 4, fmt(v) + (unit || ''), { 'text-anchor': 'end' });
+            }
+            el('line', { class: 'base', x1: P.l, x2: P.l + W, y1: P.t + H, y2: P.t + H }, svg);
+        }
+
+        function revenue() {
+            var box = document.getElementById('boChartRevenue');
+            var narrow = box.clientWidth < 560;
+            var c = svgFor(box, narrow ? 260 : 300), svg = c.svg;
+            var P = { t: 24, r: 8, b: 30, l: 40 }, W = c.w - P.l - P.r, H = (narrow ? 260 : 300) - P.t - P.b;
+            var max = niceMax(Math.max.apply(null, WEEKS.map(function (d) { return d.kr + d.fr; })), 100);
+            grid(svg, P, W, H, max, 100);
+            var band = W / WEEKS.length, bw = Math.min(band * 0.56, 48);
+            WEEKS.forEach(function (d, i) {
+                var x = P.l + band * i + (band - bw) / 2;
+                var hk = d.kr / max * H, hf = d.fr / max * H, gap = 2;
+                var g = el('g', { class: 'grow', style: 'transition-delay:' + (i * 70) + 'ms' }, svg);
+                el('rect', { x: x, y: P.t + H - hk, width: bw, height: hk, fill: 'var(--kr)' }, g);
+                el('path', { d: roundTop(x, P.t + H - hk - gap - hf, bw, hf, 4), fill: 'var(--fr)' }, g);
+                text(svg, x + bw / 2, P.t + H + 18, narrow ? d.w.replace('월 ', '/').replace('주', '') : d.w, { 'text-anchor': 'middle' });
+                text(svg, x + bw / 2, P.t + H - hk - hf - 8, fmt(d.rev), { 'text-anchor': 'middle', class: 't-strong' });
+                var hit = el('rect', { class: 'hit', x: P.l + band * i, y: P.t, width: band, height: H }, svg);
+                hit.addEventListener('mouseenter', function () {
+                    showTip(c.tip, x + bw / 2, P.t + H - hk - hf, '<b>' + d.w + '차' + (d.note ? ' · ' + d.note : '') + '</b>' +
+                        sw('kr') + '한국영화 ' + d.kr + '억 원<br>' + sw('fr') + '외국영화 ' + d.fr + '억 원<br>관객 ' + d.aud + '만 명 · 상영 ' + d.n + '편');
+                });
+                hit.addEventListener('mouseleave', function () { hideTip(c.tip); });
+            });
+            var pk = WEEKS[2], px = P.l + band * 2 + (band + bw) / 2 + 8;
+            if (!narrow) text(svg, px, P.t + H - (pk.kr + pk.fr) / max * H + 14, '← 추석 연휴', {});
+        }
+
+        function lineChart(id, key, opts) {
+            var box = document.getElementById(id);
+            var h = 230, c = svgFor(box, h), svg = c.svg;
+            var P = { t: 18, r: 16, b: 30, l: opts.l || 40 }, W = c.w - P.l - P.r, H = h - P.t - P.b;
+            var lo = opts.min, hi = opts.max;
+            var g = el('g', { class: 'grid' }, svg);
+            for (var v = lo; v <= hi; v += opts.step) {
+                var yy = P.t + H - (v - lo) / (hi - lo) * H;
+                el('line', { x1: P.l, x2: P.l + W, y1: yy, y2: yy }, g);
+                text(svg, P.l - 8, yy + 4, opts.tick(v), { 'text-anchor': 'end' });
+            }
+            var X = function (i) { return P.l + 6 + i * (W - 12) / (WEEKS.length - 1); };
+            var Y = function (v) { return P.t + H - (v - lo) / (hi - lo) * H; };
+            if (opts.ref != null) {
+                el('line', { x1: P.l, x2: P.l + W, y1: Y(opts.ref), y2: Y(opts.ref), stroke: 'var(--ink)', 'stroke-dasharray': '4 4', 'stroke-opacity': 0.55 }, svg);
+                text(svg, P.l + W, Y(opts.ref) - 6, opts.refLabel, { 'text-anchor': 'end', class: 't-strong' });
+            }
+            var pts = WEEKS.map(function (d, i) { return [X(i), Y(opts.val(d))]; });
+            if (opts.area) {
+                el('path', { d: 'M' + pts.map(function (p) { return p.join(','); }).join('L') + 'L' + X(WEEKS.length - 1) + ',' + (P.t + H) + 'L' + X(0) + ',' + (P.t + H) + 'Z', fill: 'var(' + opts.color + ')', 'fill-opacity': 0.12 }, svg);
+            }
+            var line = el('path', { class: 'draw', d: 'M' + pts.map(function (p) { return p.join(','); }).join('L'), fill: 'none', stroke: 'var(' + opts.color + ')', 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+            var len = line.getTotalLength ? line.getTotalLength() : 0;
+            line.style.strokeDasharray = len;
+            line.style.strokeDashoffset = root.classList.contains('is-in') ? 0 : len;
+            line.dataset.len = len;
+            var labelEvery = c.w < 420 ? 2 : 1;
+            WEEKS.forEach(function (d, i) {
+                if (i % labelEvery === 0 || i === WEEKS.length - 1) text(svg, X(i), P.t + H + 18, d.w.replace('월 ', '/').replace('주', ''), { 'text-anchor': 'middle' });
+            });
+            var dots = pts.map(function (p, i) {
+                return el('circle', { cx: p[0], cy: p[1], r: 4.5, fill: 'var(' + opts.color + ')', stroke: 'var(--bo-card)', 'stroke-width': 2 }, svg);
+            });
+            opts.marks.forEach(function (i) {
+                text(svg, pts[i][0], pts[i][1] - 12, opts.tick(opts.val(WEEKS[i])), { 'text-anchor': i === WEEKS.length - 1 ? 'end' : 'middle', class: 't-strong' });
+            });
+            var cross = el('line', { y1: P.t, y2: P.t + H, stroke: 'var(--ink)', 'stroke-opacity': 0, 'stroke-width': 1 }, svg);
+            var hit = el('rect', { class: 'hit', x: P.l, y: P.t, width: W, height: H + P.b }, svg);
+            hit.addEventListener('mousemove', function (e) {
+                var r = svg.getBoundingClientRect();
+                var mx = (e.clientX - r.left) * (c.w / r.width);
+                var i = Math.max(0, Math.min(WEEKS.length - 1, Math.round((mx - X(0)) / ((W - 12) / (WEEKS.length - 1)))));
+                cross.setAttribute('x1', pts[i][0]); cross.setAttribute('x2', pts[i][0]); cross.setAttribute('stroke-opacity', 0.3);
+                dots.forEach(function (dt, j) { dt.setAttribute('r', j === i ? 7 : 4.5); });
+                showTip(c.tip, pts[i][0], pts[i][1], '<b>' + WEEKS[i].w + '차</b>' + opts.tipText(WEEKS[i]));
+            });
+            hit.addEventListener('mouseleave', function () {
+                cross.setAttribute('stroke-opacity', 0); hideTip(c.tip);
+                dots.forEach(function (dt) { dt.setAttribute('r', 4.5); });
+            });
+        }
+
+        function cumulative() {
+            var box = document.getElementById('boChartCum');
+            var narrow = box.clientWidth < 420;
+            var row = 46, h = CUM.length * row + 8, c = svgFor(box, h), svg = c.svg;
+            var L = narrow ? 0 : 128, R = 56, W = c.w - L - R;
+            var max = CUM[0].v;
+            CUM.forEach(function (d, i) {
+                var y = i * row + (narrow ? 18 : 10), bh = narrow ? 16 : 24, bw = Math.max(4, d.v / max * W);
+                text(svg, narrow ? 0 : L - 12, narrow ? y - 5 : y + bh / 2 + 5, d.short || d.t, { 'text-anchor': narrow ? 'start' : 'end', class: 't-strong' });
+                var g = el('g', { class: 'grow-x', style: 'transition-delay:' + (i * 90) + 'ms' }, svg);
+                var x0 = L, r = 4;
+                el('path', { d: 'M' + x0 + ',' + y + 'H' + (x0 + bw - r) + 'Q' + (x0 + bw) + ',' + y + ' ' + (x0 + bw) + ',' + (y + r) + 'V' + (y + bh - r) + 'Q' + (x0 + bw) + ',' + (y + bh) + ' ' + (x0 + bw - r) + ',' + (y + bh) + 'H' + x0 + 'Z', fill: d.kr ? 'var(--kr)' : 'var(--fr)' }, g);
+                text(svg, x0 + bw + 8, y + bh / 2 + 5, fmt(d.v), { class: 't-strong' });
+                var hit = el('rect', { class: 'hit', x: 0, y: y - 6, width: c.w, height: bh + 12 }, svg);
+                hit.addEventListener('mouseenter', function () {
+                    showTip(c.tip, x0 + Math.min(bw, W) / 2, y, '<b>' + d.t + '</b>' + sw(d.kr ? 'kr' : 'fr') + (d.kr ? '한국영화' : '외국영화') + '<br>누적 ' + fmt(d.v) + '만 명 (' + d.at + ' 기준)');
+                });
+                hit.addEventListener('mouseleave', function () { hideTip(c.tip); });
+            });
+        }
+
+        function waffle() {
+            var box = document.getElementById('boWaffle');
+            if (box.childElementCount) return;
+            var kr = Math.round(WEEKS[WEEKS.length - 1].share);
+            for (var i = 0; i < 100; i++) {
+                var s = document.createElement('span');
+                if (i < kr) s.className = 'kr';
+                s.style.transitionDelay = (i * 8) + 'ms';
+                box.appendChild(s);
+            }
+        }
+
+        function table() {
+            var tb = document.getElementById('boTableBody');
+            tb.innerHTML = WEEKS.slice().reverse().map(function (d) {
+                return '<tr><td>' + d.w + '차</td><td>' + d.aud + '</td><td>' + d.rev + '</td><td>' + d.kr + '</td><td>' + d.fr + '</td><td>' + d.share.toFixed(1) + '%</td><td>' + d.n + '</td></tr>';
+            }).join('');
+        }
+
+        function countUp() {
+            root.querySelectorAll('[data-count]').forEach(function (n) {
+                var end = parseFloat(n.dataset.count), dec = +(n.dataset.decimals || 0), t0 = null;
+                function step(ts) {
+                    if (!t0) t0 = ts;
+                    var p = Math.min(1, (ts - t0) / 1100), e = 1 - Math.pow(1 - p, 3);
+                    n.textContent = (end * e).toFixed(dec);
+                    if (p < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+            });
+        }
+
+        function renderAll() {
+            revenue();
+            lineChart('boChartShare', 'share', {
+                min: 0, max: 80, step: 20, ref: 50, refLabel: '50%', color: '--kr', area: true, marks: [2, 7],
+                val: function (d) { return d.share; }, tick: function (v) { return (v % 1 ? v.toFixed(1) : v) + '%'; },
+                tipText: function (d) { return sw('kr') + '한국영화 ' + d.share.toFixed(1) + '%<br>' + sw('fr') + '외국영화 ' + (100 - d.share).toFixed(1) + '%'; }
+            });
+            lineChart('boChartTicket', 'ticket', {
+                l: 52, min: 9600, max: 11200, step: 400, color: '--fr', marks: [0, 7],
+                val: function (d) { return d.rev / d.aud * 10000; }, tick: function (v) { return fmt(v); },
+                tipText: function (d) { return '1명당 ' + fmt(d.rev / d.aud * 10000) + '원<br>매출 ' + d.rev + '억 원 ÷ 관객 ' + d.aud + '만 명'; }
+            });
+            cumulative();
+        }
+
+        waffle();
+        table();
+        renderAll();
+        var rt;
+        window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(renderAll, 150); });
+
+        function reveal() {
+            root.classList.add('is-in');
+            root.querySelectorAll('.draw').forEach(function (p) { p.style.strokeDashoffset = 0; });
+            countUp();
+        }
+        if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            var io = new IntersectionObserver(function (es) {
+                if (es[0].isIntersecting) { reveal(); io.disconnect(); }
+            }, { threshold: 0.15 });
+            io.observe(root);
+        } else {
+            reveal();
+        }
+    })();
+    </script>
     <footer class="ed-footer">
         <div class="ed-container">
             <div class="ed-footer-grid">
