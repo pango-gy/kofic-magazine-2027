@@ -4660,4 +4660,21 @@ html[data-lang="en"] body * { overflow-wrap: break-word; }
 /* translated table headers may be long: let them wrap instead of widening */
 html[data-lang="en"] .article-main .common-table-2 thead th,
 html[data-lang="ja"] .article-main .common-table-2 thead th,
-html[data-lang="zh"] .article-main .common-table-2 thead th { white-space: normal; min-inline-size: 5.5em; }
+html[data-lang="zh"] .article-main .common-table-2 thead th { white-space: normal; }
+
+/* i18n: translated box office tables are wider than the Korean ones.
+   Smaller type, tighter cells, wrapping heads and first column; any
+   remainder scrolls inside the table, never the page. */
+html:not([data-lang="ko"])[data-lang] .article-main .common-table-2 .table-wrap,
+html:not([data-lang="ko"])[data-lang] .bo-table-wrap { overflow-x: auto; max-inline-size: 100%; }
+html:not([data-lang="ko"])[data-lang] .article-main .common-table-2 table th,
+html:not([data-lang="ko"])[data-lang] .article-main .common-table-2 table td { padding-inline-start: 10px; font-size: 14px; }
+html:not([data-lang="ko"])[data-lang] .article-main .common-table-2 thead tr th { font-size: 13px; }
+html:not([data-lang="ko"])[data-lang] .article-main .common-table-2 tbody th,
+html:not([data-lang="ko"])[data-lang] .article-main .common-table-2 thead tr:first-child th:first-child { white-space: normal; min-inline-size: 6em; }
+html:not([data-lang="ko"])[data-lang] .bo-table thead th { white-space: normal; vertical-align: bottom; }
+html:not([data-lang="ko"])[data-lang] .bo-table th, html:not([data-lang="ko"])[data-lang] .bo-table td { padding-inline: 7px; }
+html:not([data-lang="ko"])[data-lang] .bo-table tbody th, html:not([data-lang="ko"])[data-lang] .bo-table tbody td:first-child { white-space: normal; }
+/* small pills from page-level styles that must not leave their card */
+html:not([data-lang="ko"])[data-lang] .region-header { gap: 8px; flex-wrap: wrap; }
+html:not([data-lang="ko"])[data-lang] .region-count { white-space: nowrap; font-size: 15px; padding-inline: 10px; }
