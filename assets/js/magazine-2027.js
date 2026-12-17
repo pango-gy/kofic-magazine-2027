@@ -53,7 +53,7 @@
         const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
             acceptNode(node) {
                 const p = node.parentElement;
-                if (!p || p.closest("script, style, textarea, input, code, pre, .nb")) return NodeFilter.FILTER_REJECT;
+                if (!p || p.closest("script, style, textarea, input, code, pre, svg, .nb")) return NodeFilter.FILTER_REJECT;
                 return GLUE.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
             }
         });
