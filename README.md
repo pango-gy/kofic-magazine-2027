@@ -48,3 +48,10 @@ python3 scripts/build_og.py
 ```
 
 기사나 호를 추가한 뒤 위 명령으로 빠진 이미지를 만들고, 이어서 `build_site.py`를 실행한다. 호 카드는 Chrome으로 그리므로 Chrome과 Pillow가 필요하다. 사이트 주소는 `data/site.json`의 `url`이다.
+
+### 다국어 (KO / EN / JA / ZH)
+
+- 상단 지구본 메뉴에서 언어를 고르면 `localStorage`(`kofic-lang`)에 저장되고, 주소에 `?lang=en|ja|zh|ko`를 붙여도 된다.
+- `assets/js/i18n-2027.js`가 모든 페이지 `<head>`에서 먼저 로드되어, 고른 언어의 사전 `assets/i18n/<언어>.js`(한국어 원문 → 번역)를 불러와 화면의 글자와 `aria-label`·`alt`·`placeholder`를 바꾼다. 나중에 스크립트가 만드는 글(서랍 목차, 목록 카드, 인포그래픽 툴팁 등)도 따라 바뀐다.
+- 날짜·주차·“약 N분 읽기” 같은 반복 문구와 인포그래픽 수치는 `i18n-2027.js`의 `PATTERNS`·`FRAGS` 규칙으로 처리한다.
+- 기사를 추가하거나 문구를 고치면 사전에 없는 원문은 한국어로 남는다. 새 원문을 사전 세 개에 추가해야 한다.
