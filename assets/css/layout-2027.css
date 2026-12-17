@@ -4647,3 +4647,17 @@ main [id] { scroll-margin-top: 0; }
 html[data-lang="en"] .bo-weeks button.is-holiday::after { content: 'Holiday'; }
 html[data-lang="ja"] .bo-weeks button.is-holiday::after { content: '連休'; }
 html[data-lang="zh"] .bo-weeks button.is-holiday::after { content: '假期'; }
+
+/* i18n: Japanese/Chinese have no spaces, so keep-all would make whole
+   sentences unbreakable and overflow. Let them break like normal CJK text. */
+html[data-lang="ja"] body, html[data-lang="ja"] body *,
+html[data-lang="zh"] body, html[data-lang="zh"] body * {
+    word-break: normal !important;
+    overflow-wrap: anywhere;
+    line-break: strict;
+}
+html[data-lang="en"] body * { overflow-wrap: break-word; }
+/* translated table headers may be long: let them wrap instead of widening */
+html[data-lang="en"] .article-main .common-table-2 thead th,
+html[data-lang="ja"] .article-main .common-table-2 thead th,
+html[data-lang="zh"] .article-main .common-table-2 thead th { white-space: normal; min-inline-size: 5.5em; }
